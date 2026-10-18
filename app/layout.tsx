@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
-import Navigation from "@/components/Navigation";
-
+import HomeOnlyNav from "@/components/HomeOnlyNav";
 import SmoothScroll from "@/components/SmoothScroll";
-import MobileNavigation from "@/components/MobileNavigation";
-
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 
 const zti = localFont({
   src: "../fonts/Zodiak-ThinItalic.woff2",
@@ -43,17 +40,12 @@ export default function RootLayout({
       className={`${zti.variable} ${zl.variable} ${nis.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-
         <SmoothScroll />
 
-        <main className="flex-1">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
 
-        <Navigation />
-        <MobileNavigation />
+        <HomeOnlyNav />
         <Analytics />
-
       </body>
     </html>
   );
