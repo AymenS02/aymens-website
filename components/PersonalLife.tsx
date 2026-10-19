@@ -12,8 +12,9 @@ const PersonalLife = () => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
+  const navigating = useRef(false);
 
-  // Warm up the route so the swap is instant when the burst lands
+  // Warm up the route so the swap is instant when the burst lands (production only)
   useEffect(() => {
     router.prefetch("/personal-life");
   }, [router]);
@@ -47,7 +48,8 @@ const PersonalLife = () => {
       .to(btn, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1.1, 0.4)" })
       .to(btn, { scale: 0.86, duration: 0.14, ease: "power2.inOut" })
       .set(document.documentElement, { overflow: "hidden" })
-      .to(btn, { scale: coverScale, duration: 0.7, ease: "expo.in" })
+      // force3D: false keeps the circle's edge crisp while it scales up huge
+      .to(btn, { scale: coverScale, duration: 0.7, ease: "expo.in", force3D: false })
       // Screen is fully covered -> go
       .call(() => router.push("/personal-life"));
 
@@ -58,13 +60,14 @@ const PersonalLife = () => {
 
   const handleClick = () => {
     const t = tl.current;
-    if (!t || t.isActive()) return;
+    if (!t || navigating.current) return;
+    navigating.current = true;
     t.play(0);
   };
 
   return (
     <section className="h-screen flex flex-col items-center justify-center gap-16 text-center">
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-6 flex-wrap justify-center">
         <div className="flex items-center">
           <h1 className="text-7xl 2xl:text-9xl font-nis -mr-4">P</h1>
           <h1 className="text-6xl font-zl">ersonal</h1>
@@ -79,10 +82,10 @@ const PersonalLife = () => {
         ref={buttonRef}
         type="button"
         onClick={handleClick}
-        className="relative z-50 w-80 cursor-pointer overflow-hidden whitespace-nowrap rounded-full bg-forezground py-6 text-3xl font-zl text-background outline-2 outline-solid outline-foreground outline-offset-8 transition-[outline-offset] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:outline-offset-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+        className="relative z-50 w-80 cursor-pointer overflow-hidden whitespace-nowrap rounded-full bg-foreground py-6 text-3xl font-zl text-background outline-2 outline-solid outline-foreground outline-offset-8 transition-[outline-offset] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:outline-offset-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
       >
         <span ref={labelRef} className="block leading-[1.2]">
-          Enterz
+          Enter
         </span>
       </button>
     </section>
