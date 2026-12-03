@@ -219,7 +219,7 @@ const Hero = () => {
           <div data-photo className="relative aspect-[6/7] w-full overflow-hidden">
             <Image
               data-photo-img
-              src="/profileO.jpeg"
+              src="/profile.JPG"
               alt="Portrait of Aymen Shoteri"
               fill
               priority
