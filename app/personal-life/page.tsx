@@ -60,7 +60,7 @@ const Body = ({ children }: { children: React.ReactNode }) => (
 /* ---------- page ---------- */
 
 const Page = () => {
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const coverRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -149,7 +149,7 @@ const Page = () => {
   );
 
   return (
-    <main ref={root} className="bg-background text-foreground">
+    <div ref={root} className="bg-background text-foreground">
       {/* Cover from the previous page's burst */}
       <div
         ref={coverRef}
@@ -380,7 +380,7 @@ const Page = () => {
           Sedelous Software Engineer. <br className="hidden md:block" /> Lifelong Learner. <br className="hidden md:block" />
         </p>
       </section>
-    </main>
+    </div>
   );
 };
 

@@ -26,7 +26,7 @@ const nis = localFont({
 export const metadata: Metadata = {
   title: "Aymen Shoteri",
   description:
-    "Showcasing the work and achievements of Aymen Shoteri, a professional engineer.",
+    "Aymen Shoteri, full-stack software developer in Hamilton, ON. TypeScript, React, Next.js, Node.js, MongoDB and Azure. Open to full-time roles in Canada and the US.",
 };
 
 export default function RootLayout({
