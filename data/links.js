@@ -5,3 +5,12 @@ export const links = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/aymen-shoteri/" },
   { label: "Email", href: "mailto:shoteriaymen@gmail.com" },
 ];
+
+// Home page sections, in order (desktop rail + mobile menu)
+export const sections = [
+  { name: "Home", id: "home" },
+  { name: "Work", id: "work" },
+  { name: "Projects", id: "projects" },
+  { name: "Education", id: "education" },
+  { name: "Contact", id: "contact" },
+];

@@ -3,16 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sections } from "@/data/links";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NAV_ITEMS = [
-  { name: "Home", id: "home" },
-  { name: "Work", id: "work" },
-  { name: "Education", id: "education" },
-  { name: "Projects", id: "projects" },
-  { name: "Personal Life", id: "personal" },
-];
+const NAV_ITEMS = sections;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -40,10 +35,10 @@ const Navigation = () => {
       gsap.set(dotRef.current, { opacity: 0 });
 
       gsap
-        .timeline({ defaults: { ease: "expo.out" }, delay: 1.2 })
-        .to("[data-rail]", { scaleY: 1, duration: 1.6, ease: "power3.inOut" }, 0)
-        .to("[data-row]", { opacity: 1, x: 0, duration: 1.2, stagger: 0.08 }, 0.2)
-        .to(dotRef.current, { opacity: 1, duration: 0.8 }, 1);
+        .timeline({ defaults: { ease: "expo.out" }, delay: 0.3 })
+        .to("[data-rail]", { scaleY: 1, duration: 0.6, ease: "power3.inOut" }, 0)
+        .to("[data-row]", { opacity: 1, x: 0, duration: 0.5, stagger: 0.04 }, 0.1)
+        .to(dotRef.current, { opacity: 1, duration: 0.4 }, 0.4);
     });
 
     /* scroll-spy + per-section progress fill */
@@ -122,7 +117,7 @@ const Navigation = () => {
       if (!row || !dotRef.current) return;
       gsap.to(dotRef.current, {
         y: row.offsetTop + row.offsetHeight / 2,
-        duration: animate ? 0.9 : 0,
+        duration: animate ? 0.5 : 0,
         ease: "expo.out",
         overwrite: "auto",
       });
@@ -155,7 +150,7 @@ const Navigation = () => {
     <nav
       ref={navRef}
       aria-label="Sections"
-      className="fixed right-[8vw] top-1/2 z-30 hidden -translate-y-1/2 mix-blend-difference md:block"
+      className="fixed right-[8vw] top-1/2 z-30 hidden -translate-y-1/2 mix-blend-difference lg:block"
     >
       <ul className="relative flex flex-col items-end gap-3">
         {/* rail + gliding marker */}
@@ -188,7 +183,7 @@ const Navigation = () => {
                   e.preventDefault();
                   scrollToSection(item.id, i);
                 }}
-                className="group flex items-center py-2 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white/60"
+                className="group flex items-center py-2 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white/60"
               >
                 <span data-mag className="flex items-center gap-4">
                   {/* index */}

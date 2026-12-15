@@ -22,8 +22,12 @@ type LenisInstance = {
 
 export default function SmoothScroll() {
   useEffect(() => {
+    // native scrolling for reduced-motion users
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // light smoothing so the wheel still feels immediate
     const lenis = new Lenis({
-      duration: 1.2,
+      lerp: 0.15,
       smoothWheel: true,
     });
 

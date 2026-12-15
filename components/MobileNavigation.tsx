@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { links } from "@/data/links";
+import { links, sections } from "@/data/links";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,13 +18,7 @@ type LenisLike = {
 };
 const getLenis = () => (window as unknown as { __lenis?: LenisLike }).__lenis;
 
-const NAV_ITEMS = [
-  { name: "Home", id: "home" },
-  { name: "Work", id: "work" },
-  { name: "Education", id: "education" },
-  { name: "Projects", id: "projects" },
-  { name: "Personal Life", id: "personal" },
-];
+const NAV_ITEMS = sections;
 
 const SOCIALS = links;
 
@@ -46,7 +40,7 @@ const speed = (normal: number) =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 20 : normal;
 
 const focusRing =
-  "outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white/60";
+  "outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white/60";
 
 const MobileNavigation = () => {
   const barRef = useRef<HTMLDivElement>(null);
@@ -85,14 +79,14 @@ const MobileNavigation = () => {
         .fromTo(
           overlay,
           { clipPath: "inset(0% 0% 100% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "expo.inOut" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.inOut" },
           0
         )
         .fromTo(
           lines,
           { width: "0%" },
-          { width: "100%", duration: 1.2, ease: "power3.inOut", stagger: 0.06 },
-          0.3
+          { width: "100%", duration: 0.5, ease: "power3.inOut", stagger: 0.03 },
+          0.15
         )
         .fromTo(
           scripts,
@@ -102,20 +96,20 @@ const MobileNavigation = () => {
             filter: "blur(10px)",
             transformOrigin: "50% 60%",
           },
-          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.1, stagger: 0.07 },
-          0.35
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.04 },
+          0.2
         )
-        .fromTo(masks, { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.07 }, 0.35)
+        .fromTo(masks, { yPercent: 110 }, { yPercent: 0, duration: 0.5, stagger: 0.04 }, 0.2)
         .fromTo(
           fades,
           { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.9, stagger: 0.05 },
-          0.6
+          { opacity: 1, y: 0, duration: 0.4, stagger: 0.03 },
+          0.3
         );
 
       // Menu <-> Close roll + hamburger -> X
       btnTl.current = gsap
-        .timeline({ paused: true, defaults: { duration: 0.7, ease: "expo.out" } })
+        .timeline({ paused: true, defaults: { duration: 0.4, ease: "expo.out" } })
         .to(button.querySelector("[data-line-a]"), { y: 3.5, rotate: 45 }, 0)
         .to(button.querySelector("[data-line-b]"), { y: -3.5, rotate: -45 }, 0)
         .to(button.querySelector("[data-track]"), { yPercent: -50 }, 0);
@@ -124,8 +118,8 @@ const MobileNavigation = () => {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       gsap.to(bar, {
         opacity: 1,
-        duration: reduce ? 0 : 1.2,
-        delay: reduce ? 0 : 1.2,
+        duration: reduce ? 0 : 0.4,
+        delay: reduce ? 0 : 0.2,
         ease: "power2.out",
       });
     });
@@ -161,7 +155,7 @@ const MobileNavigation = () => {
     gsap.fromTo(
       labelRef.current,
       { opacity: 0, y: 8 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }
+      { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }
     );
   }, [active]);
 
@@ -201,7 +195,7 @@ const MobileNavigation = () => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeMenu();
     };
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = (e: MediaQueryListEvent) => {
       if (e.matches) closeMenu(false);
     };
@@ -230,7 +224,7 @@ const MobileNavigation = () => {
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       {/* ------------------------------- top bar ------------------------------- */}
       <div
         ref={barRef}
