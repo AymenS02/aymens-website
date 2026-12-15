@@ -1,7 +1,7 @@
 
 export const projects = [
   {
-    title: "Khans Food — Catering & Pickup Platform",
+    title: "Khan's Food — Catering & Pickup Platform",
     description:
       "A production-ready food ordering and catering platform with online payments, pickup scheduling, custom catering requests, customer accounts, and a full admin management system.",
     tech: ["Next.js", "TypeScript", "MongoDB", "Stripe"],
@@ -9,17 +9,19 @@ export const projects = [
     githubLink: "https://github.com/AymenS02/Khans-Food",
     image: "/projects/khans-food.png",
     category: "production",
-    featured: true
+    featured: true,
+    outcome: "Ordering and catering platform with Stripe payments, pickup scheduling, customer accounts and an admin dashboard."
   },
   {
     title: "X-ray Waitlist Management System",
     description: "A comprehensive system for managing X-ray waitlists, including patient information, SMS messaging, and real-time status updates.",
-    tech: ["React", "Node.js", "MongoDB", "Typescript"],
+    tech: ["React", "Node.js", "MongoDB", "TypeScript"],
     liveLink: "https://x-ray-waitlist.vercel.app/status",
     githubLink: "https://github.com/AymenS02/X-ray-Waitlist",
     image: "/projects/xrayexample.png",
     category: "production",
-    featured: true
+    featured: true,
+    outcome: "Clinic waitlist with patient records, SMS messaging and real-time status updates."
   },
   {
     title: "Dawah Digital Library",
@@ -28,8 +30,7 @@ export const projects = [
     liveLink: "https://dawah-digital-library.vercel.app/",
     githubLink: "https://github.com/AymenS02/dawah-digital-library",
     image: "/projects/dawah.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
     title: "FloralCare Cleaning Services Website",
@@ -38,8 +39,7 @@ export const projects = [
     liveLink: "https://floralcare.vercel.app/",
     githubLink: "https://github.com/AymenS02/floralcare",
     image: "/projects/floral.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
     title: "MAH Youth Events/Programs Website",
@@ -48,8 +48,7 @@ export const projects = [
     liveLink: "https://mah-youth.vercel.app/",
     githubLink: "https://github.com/AymenS02/mah-youth",
     image: "/projects/mahyouth.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
     title: "Arabic Learning Platform",
@@ -58,8 +57,7 @@ export const projects = [
     liveLink: "https://markaz-umaza.vercel.app/",
     githubLink: "https://github.com/AymenS02/markaz-umaza",
     image: "/projects/umaza.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
     {
     title: "Williams Cafe Daily Task Checklist",
@@ -68,8 +66,7 @@ export const projects = [
     liveLink: "https://williams-cafe-tasks.vercel.app/",
     githubLink: "https://github.com/AymenS02/Williams-Cafe-Tasks",
     image: "/projects/cafe.png",
-    category: "tools",
-    featured: true
+    category: "tools"
   },
   {
     title: "Battery Thermal Management Simulator",
@@ -78,18 +75,18 @@ export const projects = [
     liveLink: "https://battery-thermal-management-simulato.vercel.app/",
     githubLink: "https://github.com/AymenS02/Battery-Thermal-Management-Simulator",
     image: "/projects/battery-simulator.png",
-    category: "simulations",
-    featured: true
+    category: "simulations"
   },
   { 
     title: "Fitrah Foundation Learning Platform",
     description: "E-learning platform for Fitrah Foundation offering interactive courses, quizzes, and progress tracking for students.",
-    tech: ["NextJS", "React", "MongoDB", "API/Backend Integration"],
+    tech: ["Next.js", "React", "MongoDB"],
     liveLink: "https://fitrah-foundation.vercel.app/",
     githubLink: "https://github.com/AymenS02/Fitrah-Foundation",
     image: "/projects/fitrah.png",
     category: "production",
-    featured: true
+    featured: true,
+    outcome: "E-learning platform with courses, quizzes and student progress tracking."
   },
   {
     title: "Ar-Ribat Education Website",
@@ -98,8 +95,7 @@ export const projects = [
     liveLink: "https://ar-ribat.vercel.app/",
     githubLink: "https://github.com/AymenS02/Ar-Ribat",
     image: "/projects/ar-ribat.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
     title: "MAH Marriage Matrimony",
@@ -108,8 +104,7 @@ export const projects = [
     liveLink: "https://halalhearts.vercel.app/",
     githubLink: "https://github.com/AymenS02/MAH-marriage-website",
     image: "/projects/mah.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
     title: "Tanhar's Consulting",
@@ -118,8 +113,7 @@ export const projects = [
     liveLink: "https://tanhars-website.vercel.app/",
     githubLink: "https://github.com/AymenS02/Tanhars-Website",
     image: "/projects/tanhar.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
   title: "Portfolio Website Concept",
@@ -128,8 +122,7 @@ export const projects = [
   liveLink: "https://portfolio-website-2-0-aymen-shoteris-projects.vercel.app/",
   githubLink: "https://github.com/AymenS02/Portfolio-Website-2.0",
   image: "/projects/personalPort2.png",
-  category: "production",
-  featured: true
+  category: "production"
   },
   {
     title: "R2R Company Website",
@@ -138,8 +131,7 @@ export const projects = [
     liveLink: "https://r2r-iota.vercel.app/",
     githubLink: "https://github.com/AymenS02/R2R",
     image: "/projects/r2rpage.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
     title: "Crypto Tracker App",
@@ -148,8 +140,7 @@ export const projects = [
     liveLink: "https://crypto-tracker-swart-eight.vercel.app/",
     githubLink: "https://github.com/AymenS02/Crypto-Tracker",
     image: "/projects/cointracker.png",
-    category: "data",
-    featured: true
+    category: "data"
   },
   {
     title: "Limeworth X-ray & Ultrasound",
@@ -158,8 +149,7 @@ export const projects = [
     liveLink: "https://aymens02.github.io/Limeworth/",
     githubLink: "https://github.com/AymenS02/Limeworth",
     image: "/projects/limeworth.png",
-    category: "production",
-    featured: true
+    category: "production"
   },
   {
     title: "PvP Library Rankings",
