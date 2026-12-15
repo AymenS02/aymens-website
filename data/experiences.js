@@ -9,13 +9,13 @@ export const experiences = [
         text: "Lead full-stack development of a museum ticketing platform serving cultural institutions across Portugal, owning the database, backend data model and frontend presentation of institution data."
       },
       {
+        text: "Integrated an interactive React/Leaflet map with a dataset of 500+ cultural institutions, and built a validation pipeline that audited every record and flagged 75 data-quality issues (duplicates, misfiled locations, missing coordinates) for correction."
+      },
+      {
         text: "Took over database development after the backend lead's departure, building a database of 400+ museums and connecting it to the full-stack application, with a roadmap for expanding institution records (hours, pricing, features, media)."
       },
       {
         text: "Designed the backend data model and built the frontend layouts that present institution details, hours, pricing and features to visitors."
-      },
-      {
-        text: "Integrated an interactive React/Leaflet map with a dataset of 500+ cultural institutions, and built a validation pipeline that audited every record and flagged 75 data-quality issues (duplicates, misfiled locations, missing coordinates) for correction."
       },
       {
         text: "Led EU regulatory alignment: removed third-party data transfers for GDPR, restored OpenStreetMap licence compliance, and produced a compliance checklist covering GDPR, the European Accessibility Act (WCAG 2.1 AA) and Portuguese consumer and invoicing requirements."
@@ -112,6 +112,7 @@ export const experiences = [
     company: "Freelancing Web Developer",
     period: "December 2023 - Present",
     role: "Freelancing Web Developer",
+    shown: 1, // bullets visible before "more"
     image: "./experience/logoN.png",
     highlights: [
       {
