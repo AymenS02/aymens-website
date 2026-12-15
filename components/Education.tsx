@@ -1,156 +1,57 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { CONTAINER, SectionHeading, useReveal } from "@/components/ui";
 
 const Education = () => {
-  const rootRef = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const q = (s: string) => root.querySelectorAll(s);
-    const mm = gsap.matchMedia();
-
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)" }, (context) => {
-      const { motion } = context.conditions as { motion: boolean };
-
-      // reduced motion: show the final state
-      if (!motion) {
-        gsap.set(q("[data-title],[data-logo],[data-fade]"), { autoAlpha: 1 });
-        return;
-      }
-
-      /* ----------------------------- hidden states ----------------------------- */
-      gsap.set(q("[data-script]"), {
-        autoAlpha: 0,
-        scale: 1.3,
-        filter: "blur(16px)",
-        transformOrigin: "50% 60%",
-      });
-      gsap.set(q("[data-char]"), { yPercent: 115 });
-      gsap.set(q("[data-title]"), { autoAlpha: 1 });
-      gsap.set(q("[data-logo]"), { autoAlpha: 1, clipPath: "inset(0% 100% 0% 0%)" });
-      gsap.set(q("[data-logo-img]"), { scale: 1.2 });
-      gsap.set(q("[data-vline]"), { scaleY: 0, transformOrigin: "top center" });
-      gsap.set(q("[data-hline]"), { scaleX: 0, transformOrigin: "left center" });
-      gsap.set(q("[data-mask]"), { yPercent: 110 });
-      gsap.set(q("[data-fade]"), { autoAlpha: 0, y: 14 });
-
-      /* -------------------------------- entrance -------------------------------- */
-      gsap
-        .timeline({
-          defaults: { ease: "expo.out" },
-          scrollTrigger: { trigger: root, start: "top 60%", once: true },
-        })
-        .to(q("[data-script]"), {
-          autoAlpha: 1,
-          scale: 1,
-          filter: "blur(0px)",
-          duration: 1.8,
-        })
-        .to(q("[data-char]"), { yPercent: 0, duration: 1.3, stagger: 0.06 }, 0.2)
-        .to(
-          q("[data-logo]"),
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" },
-          0.6
-        )
-        .to(q("[data-logo-img]"), { scale: 1, duration: 2 }, 0.6)
-        .to(q("[data-vline],[data-hline]"), { scaleX: 1, scaleY: 1, duration: 1.4, ease: "power3.inOut" }, 1)
-        .to(q("[data-mask]"), { yPercent: 0, duration: 1.2 }, 1.2)
-        .to(q("[data-fade]"), { autoAlpha: 1, y: 0, duration: 1 }, 1.4);
-
-      /* ---------------------- logo drifts as you scroll past -------------------- */
-      gsap.fromTo(
-        q("[data-logo]"),
-        { yPercent: 6 },
-        {
-          yPercent: -6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
-    });
-
-    return () => mm.revert();
-  }, []);
+  const ref = useReveal<HTMLElement>();
 
   return (
-    <section
-      ref={rootRef}
-      id="education"
-      className="flex min-h-[40vh] flex-col items-center justify-center px-6 py-24 text-center mt-20 md:mt-48"
-    >
-      <h2
-        data-title
-        aria-label="Education"
-        className="flex items-center justify-center opacity-0"
-      >
-        <span
-          data-script
-          aria-hidden
-          className="-mr-4 font-nis text-7xl 2xl:text-9xl"
-        >
-          E
-        </span>
-        <span aria-hidden className="font-zl text-6xl">
-          {"ducation".split("").map((c, i) => (
-            <span
-              key={i}
-              className="-mb-[0.2em] inline-block overflow-hidden pb-[0.2em] align-bottom"
-            >
-              <span data-char className="inline-block">
-                {c}
+    <section ref={ref} id="education" aria-labelledby="education-title" className="py-16 md:py-20">
+      <div className={CONTAINER}>
+        <SectionHeading id="education-title" text="Education" />
+
+        <dl className="border-y border-white/10">
+          <div
+            data-reveal
+            className="grid gap-x-10 gap-y-3 py-6 md:grid-cols-[11rem_1fr]"
+          >
+            <dt className="font-jbm text-xs uppercase tracking-[0.2em] text-neutral-400 md:pt-1.5">
+              2021 – 2026
+            </dt>
+            <dd className="flex items-center gap-4">
+              <Image
+                src="/mac.png"
+                alt=""
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 object-contain opacity-80"
+              />
+              <span>
+                <span className="block font-zl text-xl leading-tight text-neutral-100 md:text-2xl">
+                  McMaster University
+                </span>
+                <span className="mt-1 block font-jbm text-xs uppercase tracking-[0.2em] text-neutral-300">
+                  Honours B.Sc., Mathematics &amp; Computer Science
+                </span>
               </span>
-            </span>
-          ))}
-        </span>
-      </h2>
+            </dd>
+          </div>
 
-      <div className="mt-8 flex flex-col items-center justify-center gap-8 md:flex-row">
-        <div data-logo className="shrink-0 overflow-hidden opacity-0">
-          <Image
-            data-logo-img
-            src="/mac.png"
-            alt="McMaster University"
-            width={400}
-            height={400}
-            className="h-auto max-w-[70vw] opacity-80 md:max-w-none"
-          />
-        </div>
-
-        {/* divider: vertical beside the logo on desktop, horizontal when stacked */}
-        <span
-          data-vline
-          aria-hidden
-          className="hidden h-[20vh] w-px bg-white/70 md:block"
-        />
-        <span
-          data-hline
-          aria-hidden
-          className="block h-px w-24 bg-white/70 md:hidden"
-        />
-
-        <div className="mt-4 flex flex-col items-center justify-center gap-6 text-center md:items-start md:text-start">
-          <h3 className="block max-w-xs overflow-hidden pb-1 font-zl text-2xl">
-            <span data-mask className="block">
-              Honours in Mathematics and Computer Science
-            </span>
-          </h3>
-          <p data-fade className="font-jbm text-white/70">
-            2021–2026
-          </p>
-        </div>
+          <div
+            data-reveal
+            className="grid gap-x-10 gap-y-3 border-t border-white/10 py-6 md:grid-cols-[11rem_1fr]"
+          >
+            <dt className="font-jbm text-xs uppercase tracking-[0.2em] text-neutral-400 md:pt-1.5">
+              2026 · Certification
+            </dt>
+            <dd>
+              <span className="block font-zl text-xl leading-tight text-neutral-100 md:text-2xl">
+                Microsoft Certified: Azure AI Cloud Developer Associate
+              </span>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
