@@ -72,6 +72,7 @@ export const experiences = [
     company: "Road 2 Righteousness",
     period: "October 2024 - February 2025",
     role: "Front-End Developer",
+    shown: 1,
     image: "./experience/r2r.png",
     highlights: [
       {
@@ -92,6 +93,7 @@ export const experiences = [
     company: "The Win Column",
     period: "May 2024 - Aug 2024",
     role: "Full Stack Developer Intern",
+    shown: 1,
     image: "./experience/thewin.png",
     highlights: [
       {

@@ -8,7 +8,7 @@ const Contact = () => {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section ref={ref} id="contact" aria-labelledby="contact-title" className="pb-24 pt-16 md:pb-32 md:pt-20">
+    <section ref={ref} id="contact" aria-labelledby="contact-title" className="pb-20 pt-12 md:pb-24 md:pt-16">
       <div className={CONTAINER}>
         <SectionHeading id="contact-title" text="Contact" />
 

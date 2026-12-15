@@ -3,55 +3,53 @@
 import Image from "next/image";
 import { CONTAINER, SectionHeading, useReveal } from "@/components/ui";
 
+const ROW =
+  "flex flex-col gap-x-8 gap-y-2 py-5 sm:flex-row sm:items-start sm:justify-between md:py-6";
+const DATE =
+  "shrink-0 font-jbm text-xs uppercase tracking-[0.2em] text-neutral-400 sm:pt-1.5";
+
 const Education = () => {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section ref={ref} id="education" aria-labelledby="education-title" className="py-16 md:py-20">
+    <section ref={ref} id="education" aria-labelledby="education-title" className="py-12 md:py-16">
       <div className={CONTAINER}>
         <SectionHeading id="education-title" text="Education" />
 
-        <dl className="border-y border-white/10">
-          <div
-            data-reveal
-            className="grid gap-x-10 gap-y-3 py-6 md:grid-cols-[11rem_1fr]"
-          >
-            <dt className="font-jbm text-xs uppercase tracking-[0.2em] text-neutral-400 md:pt-1.5">
-              2021 – 2026
-            </dt>
-            <dd className="flex items-center gap-4">
+        <ul className="divide-y divide-white/10 border-y border-white/10">
+          <li data-reveal className={ROW}>
+            <div className="flex min-w-0 items-center gap-4">
               <Image
                 src="/mac.png"
                 alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 shrink-0 object-contain opacity-80"
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 object-contain opacity-80"
               />
-              <span>
-                <span className="block font-zl text-xl leading-tight text-neutral-100 md:text-2xl">
+              <div className="min-w-0">
+                <h3 className="font-zl text-xl leading-tight text-neutral-100 md:text-2xl">
                   McMaster University
-                </span>
-                <span className="mt-1 block font-jbm text-xs uppercase tracking-[0.2em] text-neutral-300">
+                </h3>
+                <p className="mt-1 font-jbm text-xs uppercase tracking-[0.2em] text-neutral-300">
                   Honours B.Sc., Mathematics &amp; Computer Science
-                </span>
-              </span>
-            </dd>
-          </div>
+                </p>
+              </div>
+            </div>
+            <p className={DATE}>2021 – 2026</p>
+          </li>
 
-          <div
-            data-reveal
-            className="grid gap-x-10 gap-y-3 border-t border-white/10 py-6 md:grid-cols-[11rem_1fr]"
-          >
-            <dt className="font-jbm text-xs uppercase tracking-[0.2em] text-neutral-400 md:pt-1.5">
-              2026 · Certification
-            </dt>
-            <dd>
-              <span className="block font-zl text-xl leading-tight text-neutral-100 md:text-2xl">
-                Microsoft Certified: Azure AI Cloud Developer Associate
-              </span>
-            </dd>
-          </div>
-        </dl>
+          <li data-reveal className={ROW}>
+            <div className="min-w-0">
+              <h3 className="font-zl text-xl leading-tight text-neutral-100 md:text-2xl">
+                Azure AI Cloud Developer Associate
+              </h3>
+              <p className="mt-1 font-jbm text-xs uppercase tracking-[0.2em] text-neutral-300">
+                Microsoft Certified
+              </p>
+            </div>
+            <p className={DATE}>2026</p>
+          </li>
+        </ul>
       </div>
     </section>
   );

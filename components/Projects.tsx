@@ -90,7 +90,7 @@ export default function Projects() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section ref={ref} id="projects" aria-labelledby="projects-title" className="py-16 md:py-24">
+    <section ref={ref} id="projects" aria-labelledby="projects-title" className="py-12 md:py-16">
       <div className={CONTAINER}>
         <SectionHeading id="projects-title" text="Projects" />
 
@@ -101,7 +101,7 @@ export default function Projects() {
         </ul>
 
         {others.length > 0 && (
-          <div className="mt-12 border-t border-white/10 pt-6">
+          <div className="mt-10 border-t border-white/10 pt-6">
             <button
               type="button"
               aria-expanded={open}

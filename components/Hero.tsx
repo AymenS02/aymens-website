@@ -118,7 +118,7 @@ const Hero = () => {
       ref={rootRef}
       id="home"
       aria-label="Introduction"
-      className="flex scroll-mt-0 items-center pb-16 pt-24 md:min-h-svh md:py-20"
+      className="pb-12 pt-24 md:pb-16 md:pt-32"
     >
       <div className={`${CONTAINER} flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12`}>
         <div className="min-w-0">
@@ -163,14 +163,14 @@ const Hero = () => {
         </div>
 
         {/* portrait */}
-        <div className="w-40 shrink-0 sm:w-48 md:w-60 xl:w-72">
+        <div className="w-40 shrink-0 sm:w-48 md:w-56 xl:w-64">
           <div data-photo className="relative aspect-[6/7] w-full overflow-hidden">
             <Image
               src="/profile.JPG"
               alt="Portrait of Aymen Shoteri"
               fill
               preload
-              sizes="(min-width: 1280px) 288px, (min-width: 768px) 240px, 192px"
+              sizes="(min-width: 1280px) 256px, (min-width: 768px) 224px, 192px"
               className="object-cover"
             />
           </div>
