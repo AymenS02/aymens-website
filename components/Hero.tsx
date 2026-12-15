@@ -4,17 +4,19 @@ import { Fragment, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { links } from "@/data/links";
+import { CONTAINER, focusRing } from "@/components/ui";
 
-gsap.registerPlugin(ScrollTrigger);
+const STACK = ["TypeScript", "React", "Next.js", "Node.js", "MongoDB", "Azure"];
 
-const ROLES = ["Full Stack Developer", "Azure Certified", "React & AI Engineer"];
-
-const LINKS = links;
+const FACTS = [
+  { label: "Now", value: "Technical Lead, Innova Museums" },
+  { label: "Degree", value: "Honours B.Sc. Math & Computer Science, McMaster" },
+  { label: "Certified", value: "Microsoft Azure AI Cloud Developer Associate" },
+];
 
 /* ------------------------------ roll-over link ----------------------------- */
-const RollLink = ({ href, children }: { href: string; children: string }) => {
+export const RollLink = ({ href, children }: { href: string; children: string }) => {
   const newTab = !href.startsWith("mailto:");
 
   return (
@@ -22,19 +24,19 @@ const RollLink = ({ href, children }: { href: string; children: string }) => {
       href={href}
       target={newTab ? "_blank" : undefined}
       rel={newTab ? "noopener noreferrer" : undefined}
-      aria-label={children}
-      className="group inline-flex overflow-hidden outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white/60"
+      aria-label={newTab ? `${children} (opens in a new tab)` : children}
+      className={`group inline-flex overflow-hidden border-b border-white/25 pb-0.5 transition-colors duration-300 hover:border-white ${focusRing}`}
     >
       {children.split("").map((char, i) => (
         <span key={i} aria-hidden="true" className="relative inline-block">
           <span
-            className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-full group-focus-visible:-translate-y-full"
+            className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-full group-focus-visible:-translate-y-full motion-reduce:transition-none"
             style={{ transitionDelay: `${i * 20}ms` }}
           >
             {char}
           </span>
           <span
-            className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0"
+            className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
             style={{ transitionDelay: `${i * 20}ms` }}
           >
             {char}
@@ -45,12 +47,30 @@ const RollLink = ({ href, children }: { href: string; children: string }) => {
   );
 };
 
+/* -------------------------------- link row --------------------------------- */
+export const LinkRow = ({ className = "" }: { className?: string }) => (
+  <ul className={`flex flex-wrap items-center gap-x-3 gap-y-2 font-jbm text-sm ${className}`}>
+    {links.map((l, i) => (
+      <Fragment key={l.label}>
+        {i > 0 && (
+          <li aria-hidden className="text-neutral-600">
+            |
+          </li>
+        )}
+        <li>
+          <RollLink href={l.href}>{l.label}</RollLink>
+        </li>
+      </Fragment>
+    ))}
+  </ul>
+);
+
 /* ------------------------ name: script initial + caps ---------------------- */
 const NamePart = ({ initial, rest }: { initial: string; rest: string }) => (
-  <span aria-hidden className="inline-flex items-center gap-2">
+  <span aria-hidden className="inline-flex items-center">
     <span
       data-script
-      className="-mr-2 inline-block font-nis text-4xl sm:text-6xl sm:-mr-3 md:-mr-4 md:text-7xl 2xl:text-9xl"
+      className="-mr-2 inline-block font-nis text-5xl sm:-mr-3 sm:text-6xl md:text-7xl"
     >
       {initial}
     </span>
@@ -78,90 +98,17 @@ const Hero = () => {
     if (!root) return;
 
     const q = (s: string) => root.querySelectorAll(s);
-    const one = (s: string) => root.querySelector(s);
-
     const mm = gsap.matchMedia();
 
-    mm.add(
-      {
-        motion: "(prefers-reduced-motion: no-preference)",
-        fine: "(hover: hover) and (pointer: fine) and (min-width: 768px)",
-      },
-      (context) => {
-        const { motion, fine } = context.conditions as { motion: boolean; fine: boolean };
-
-        // reduced motion: just show everything
-        if (!motion) {
-          gsap.set(q("[data-name],[data-tag-item],[data-photo],[data-meta]"), { autoAlpha: 1 });
-          gsap.set(q("[data-rule]"), { width: "100%" });
-          return;
-        }
-
-        /* ------------------------- initial hidden states ------------------------ */
-        gsap.set(q("[data-script]"), {
-          autoAlpha: 0,
-          scale: 1.3,
-          filter: "blur(16px)",
-          transformOrigin: "50% 60%",
-        });
-        gsap.set(q("[data-char]"), { yPercent: 115 });
-        gsap.set(q("[data-name]"), { autoAlpha: 1 }); // chars are hidden, safe to reveal the h1
-        gsap.set(q("[data-tag-item]"), { autoAlpha: 0, y: 14 });
-        gsap.set(q("[data-photo]"), { autoAlpha: 1, clipPath: "inset(100% 0% 0% 0%)" });
-        gsap.set(q("[data-photo-img]"), { scale: 1.35, filter: "brightness(0.5)" });
-        gsap.set(q("[data-meta]"), { autoAlpha: 0, y: 14 });
-        gsap.set(q("[data-rule]"), { width: "0%" });
-
-        /* -------------------------------- entrance ------------------------------ */
-        gsap
-          .timeline({ defaults: { ease: "expo.out" }, delay: 0.15 })
-          .to(q("[data-script]"), {
-            autoAlpha: 1,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 1.8,
-          })
-          .to(q("[data-char]"), { yPercent: 0, duration: 1.3, stagger: 0.06 }, 0.3)
-          .to(
-            q("[data-photo]"),
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "expo.inOut" },
-            0.2
-          )
-          .to(q("[data-photo-img]"), { scale: 1, filter: "brightness(1)", duration: 2.4 }, 0.2)
-          .to(q("[data-tag-item]"), { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.9)
-          .to(q("[data-rule]"), { width: "100%", duration: 1.8, ease: "power3.inOut" }, 0.9)
-          .to(q("[data-meta]"), { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 }, 1.2);
-
-        /* ----------------------- scroll: layers drift apart ---------------------- */
-        const scrub = { trigger: root, start: "top top", end: "bottom top", scrub: true };
-        gsap.to(q("[data-name-wrap]"), { yPercent: -6, ease: "none", scrollTrigger: scrub });
-        gsap.to(q("[data-photo-wrap]"), { yPercent: -12, ease: "none", scrollTrigger: scrub });
-
-        /* -------------------- pointer: name and photo counter-drift ------------- */
-        if (fine) {
-          const nameWrap = one("[data-name-wrap]");
-          const photoWrap = one("[data-photo-wrap]");
-          const opts = { duration: 1.2, ease: "power3" };
-
-          const nX = gsap.quickTo(nameWrap, "x", opts);
-          const nY = gsap.quickTo(nameWrap, "y", opts);
-          const pX = gsap.quickTo(photoWrap, "x", opts);
-          const pY = gsap.quickTo(photoWrap, "y", opts);
-
-          const onMove = (e: PointerEvent) => {
-            const nx = e.clientX / window.innerWidth - 0.5;
-            const ny = e.clientY / window.innerHeight - 0.5;
-            nX(nx * -16);
-            nY(ny * -10);
-            pX(nx * 22);
-            pY(ny * 14);
-          };
-
-          root.addEventListener("pointermove", onMove);
-          return () => root.removeEventListener("pointermove", onMove);
-        }
-      }
-    );
+    // short entrance; reduced motion keeps everything static and visible
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { ease: "expo.out" } })
+        .from(q("[data-script]"), { autoAlpha: 0, scale: 1.2, filter: "blur(8px)", duration: 0.6 })
+        .from(q("[data-char]"), { yPercent: 115, duration: 0.5, stagger: 0.02 }, 0.05)
+        .from(q("[data-photo]"), { clipPath: "inset(100% 0% 0% 0%)", duration: 0.6, ease: "expo.inOut" }, 0)
+        .from(q("[data-meta]"), { autoAlpha: 0, y: 10, duration: 0.4, stagger: 0.05 }, 0.15);
+    });
 
     return () => mm.revert();
   }, []);
@@ -170,96 +117,64 @@ const Hero = () => {
     <section
       ref={rootRef}
       id="home"
-      className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 md:px-10 2xl:max-w-300"
+      aria-label="Introduction"
+      className="flex scroll-mt-0 items-center pb-16 pt-24 md:min-h-svh md:py-20"
     >
-      {/* main composition */}
-      <div className="flex flex-1 flex-col justify-center py-24 md:flex-row md:items-center md:py-0">
-        {/* name + roles */}
-        <div data-name-wrap className="relative z-20 md:mb-24">
-          <h1
-            data-name
-            aria-label="Aymen Shoteri"
-            className="flex items-center gap-x-2 md:flex-nowrap"
-          >
+      <div className={`${CONTAINER} flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12`}>
+        <div className="min-w-0">
+          <h1 aria-label="Aymen Shoteri" className="flex flex-wrap items-center gap-x-3">
             <NamePart initial="A" rest="YMEN" />
             <NamePart initial="S" rest="HOTERI" />
           </h1>
 
-          <ul
-            aria-label="Roles"
-            className="mt-5 flex flex-col gap-2 font-zl text-[11px] uppercase tracking-[0.22em] text-neutral-300 sm:text-xs md:mt-4 md:flex-row md:items-center md:gap-4 2xl:text-sm"
+          <p
+            data-meta
+            className="mt-4 font-zl text-xs uppercase tracking-[0.22em] text-neutral-300 sm:text-sm"
           >
-            {ROLES.map((role, i) => (
-              <Fragment key={role}>
-                {i > 0 && (
-                  <li
-                    data-tag-item
-                    role="presentation"
-                    aria-hidden
-                    className="hidden h-3 w-px bg-white/30 opacity-0 md:block"
-                  />
-                )}
-                <li data-tag-item>
-                  {role}
-                </li>
+            Full-Stack Software Developer
+          </p>
+
+          <p data-meta className="mt-6 max-w-[38ch] font-zl text-lg leading-snug md:text-xl">
+            I build and ship full-stack web apps, from the database to the interface.
+          </p>
+
+          <p data-meta className="mt-3 font-jbm text-sm text-neutral-300">
+            <span className="sr-only">Core stack: </span>
+            {STACK.join(" · ")}
+          </p>
+
+          <dl data-meta className="mt-6 grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1.5 font-jbm text-sm">
+            {FACTS.map((f) => (
+              <Fragment key={f.label}>
+                <dt className="text-neutral-400">{f.label}</dt>
+                <dd className="text-neutral-100">{f.value}</dd>
               </Fragment>
             ))}
-          </ul>
+          </dl>
+
+          <p data-meta className="mt-6 flex items-start gap-2 font-jbm text-sm text-neutral-100">
+            <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-100" />
+            Open to full-time software roles in Canada &amp; the US · Hamilton, ON
+          </p>
+
+          <nav data-meta aria-label="Contact links" className="mt-8">
+            <LinkRow />
+          </nav>
         </div>
 
         {/* portrait */}
-        <div
-          data-photo-wrap
-          className="relative z-10 mt-12 w-full max-w-[21.5rem] shrink-0 md:mt-0 md:-ml-20 min-[1736px]:-ml-28 min-[1736px]:max-w-[34rem]"
-        >
+        <div className="w-40 shrink-0 sm:w-48 md:w-60 xl:w-72">
           <div data-photo className="relative aspect-[6/7] w-full overflow-hidden">
             <Image
-              data-photo-img
               src="/profile.JPG"
               alt="Portrait of Aymen Shoteri"
               fill
-              priority
-              sizes="(min-width: 1736px) 544px, 344px"
+              preload
+              sizes="(min-width: 1280px) 288px, (min-width: 768px) 240px, 192px"
               className="object-cover"
             />
           </div>
         </div>
-      </div>
-
-      {/* bottom bar */}
-      <div className="relative pb-10">
-        <span data-rule className="absolute left-0 top-0 h-px w-0 bg-white/20" />
-
-        <div className="flex flex-col gap-6 pt-6 md:flex-row md:items-end md:justify-between">
-          <p
-            data-meta
-            className="font-jbm text-sm leading-relaxed text-neutral-300"
-          >
-            24 years old,
-            <br />
-            born &amp; raised in Canada
-          </p>
-
-          <nav
-            data-meta
-            aria-label="Links"
-            className="flex items-center gap-3 font-jbm text-sm"
-          >
-            {LINKS.map((l, i) => (
-              <Fragment key={l.label}>
-                {i > 0 && (
-                  <span aria-hidden className="text-neutral-600">
-                    |
-                  </span>
-                )}
-                <RollLink href={l.href}>{l.label}</RollLink>
-              </Fragment>
-            ))}
-          </nav>
-        </div>
-
-       <span className="absolute left-0 bottom-0 h-px w-full bg-white/20" />
-
       </div>
     </section>
   );
