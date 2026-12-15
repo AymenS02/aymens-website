@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { links } from "@/data/links";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,12 +26,7 @@ const NAV_ITEMS = [
   { name: "Personal Life", id: "personal" },
 ];
 
-const SOCIALS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/aymen-shoteri/" },
-  { label: "Github", href: "https://github.com/aymen-shoteri" },
-  { label: "Resume", href: "/ShoteriAresume.pdf" },
-  { label: "Email", href: "mailto:aymen.shoteri@gmail.com" },
-];
+const SOCIALS = links;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

@@ -5,17 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { links } from "@/data/links";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ROLES = ["Full Stack Developer", "Azure Certified", "React & AI Engineer"];
 
-const LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/aymen-shoteri/" },
-  { label: "Github", href: "https://github.com/AymenS02" },
-  { label: "Resume", href: "/ResumeAymenShoteri.pdf" },
-  { label: "Email", href: "mailto:shoteriaymen@gmail.com" },
-];
+const LINKS = links;
 
 /* ------------------------------ roll-over link ----------------------------- */
 const RollLink = ({ href, children }: { href: string; children: string }) => {
