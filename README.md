@@ -2,7 +2,7 @@
 
 My personal portfolio site: a dark, editorial-style showcase of my work as a full-stack developer, built with Next.js, Tailwind CSS and GSAP.
 
-**Live site:** _add your URL here_
+**Live site:** www.aymenshoteri.com
 **Contact:** [shoteriaymen@gmail.com](mailto:shoteriaymen@gmail.com) · [LinkedIn](https://www.linkedin.com/in/aymen-shoteri/) · [GitHub](https://github.com/AymenS02)
 
 ---
